@@ -24,7 +24,7 @@ FIELDS = ["ts_utc", "date", "event_id", "away", "home", "kick_utc", "provider", 
           "espn_open_spread", "espn_open_total"]
 DATA = Path(__file__).parent / "data"
 NEAR_KICK_MIN = 180
-DAYS_AHEAD = 8
+DAYS_AHEAD = 14
 
 
 def get(date):
