@@ -1,0 +1,34 @@
+name: collect-nfl-lines
+
+on:
+  schedule:
+    - cron: "*/30 14-23 * * *"   # 07:00-16:59 Phoenix, every 30 min
+    - cron: "*/30 0-5 * * *"     # 17:00-22:59 Phoenix, every 30 min
+    - cron: "0 6-13 * * *"       # 23:00-06:59 Phoenix, hourly (catches lines posted overnight)
+  workflow_dispatch:             # the "Run workflow" button, for a first test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-nfl-lines
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull ESPN lines
+        run: python3 collect_lines.py
+      - name: Save new rows
+        run: |
+          git config user.name "lines-bot"
+          git config user.email "lines-bot@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "lines $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase
+            git push
+          fi
