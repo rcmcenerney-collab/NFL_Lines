@@ -1,0 +1,4 @@
+ts_utc,date,event_id,away,home,kick_utc,provider,spread,total,away_ml,home_ml,espn_open_spread,espn_open_total
+2026-12-15T20:30:20Z,20261225,401873141,GB,CHI,2026-12-25T18:00:00Z,DraftKings,-4.5,49.5,,,-1.5,47.5
+2026-12-15T20:30:20Z,20261225,401873142,BUF,DEN,2026-12-25T21:30:00Z,DraftKings,2.5,48.5,,,1.5,46.5
+2026-12-15T20:30:20Z,20261225,401873143,LAR,SEA,2026-12-26T01:15:00Z,DraftKings,-3.5,41.5,,,-1.5,47.5
